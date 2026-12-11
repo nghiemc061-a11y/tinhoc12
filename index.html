@@ -1,124 +1,372 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web Đọc Sách – Trang chủ</title>
-<style>
-body{margin:0;background-color:#161616;color:#eeeeee;font-family:"Times New Roman",Times,serif;font-size:14px}
-a{color:#3498db}
-#top{background-color:#121212;padding:12px 20px}
-.logo{font-size:24px;font-weight:bold;color:#ffffff;text-decoration:none;margin-right:20px}
-.logo span{color:#f0852d}
-.btn{background-color:#3498db;color:#ffffff;padding:6px 12px;text-decoration:none;font-weight:bold;margin-left:8px;border:none}
-#menu{background-color:#f0852d;padding:10px 20px}
-#menu ul{margin:0;padding:0;list-style-type:none}
-#menu li{display:inline-block;margin-right:20px}
-#menu a{color:#ffffff;font-weight:bold;text-decoration:none;font-size:15px}
-#menu a:hover{text-decoration:underline}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-.notice{border:1px solid #3498db;background-color:#1f2328;padding:12px 16px}
-.notice b{color:#f0852d}
-.bar{background-color:#1f1f1f;padding:12px 16px;margin-top:16px}
-.pill{color:#f0852d;font-weight:bold;border:1px solid #f0852d;padding:5px 12px}
-.tag{background-color:#3498db;color:#ffffff;padding:4px 10px;margin-left:6px}
-h2{color:#ff5a4d;font-size:22px;border-bottom:1px solid #333333;padding-bottom:8px;margin-top:28px}
-.card{display:inline-block;vertical-align:top;width:165px;background-color:#202020;border:1px solid #2c2c2c;text-align:center;margin:6px;padding-bottom:10px;text-decoration:none;color:#eeeeee}
-.card h3{font-size:15px;margin:10px 6px 2px}
-.card p{margin:0;color:#aaaaaa}
-.hot{background-color:#e74c3c;color:#ffffff;padding:1px 6px}
-.cover{padding:70px 10px;text-align:center;font-size:20px;font-weight:bold;color:#ffffff}
-.cover.blank{background-color:#2a2a2a;border:1px dashed #555555;width:200px}
-table{width:100%;border-collapse:collapse;background-color:#202020}
-th,td{border:1px solid #2c2c2c;padding:10px;text-align:left}
-th{color:#f0852d;background-color:#262626}
-.info td:first-child{width:110px;color:#f0852d;font-weight:bold}
-h1{font-size:26px;color:#ffffff}
-blockquote{margin:0;padding:14px 18px;background-color:#202020;border-left:4px solid #f0852d;min-height:60px}
-input,select,textarea{padding:6px;background-color:#222222;color:#eeeeee;border:1px solid #444444;font-family:"Times New Roman",Times,serif;font-size:14px}
-input[type="text"],input[type="email"]{width:300px}
-textarea{width:400px}
-label{font-weight:bold}
-.cm{background-color:#202020;border:1px solid #2c2c2c;padding:12px 16px;margin-bottom:10px;min-height:50px}
-footer{border-top:1px solid #2c2c2c;margin-top:40px;padding:20px;color:#aaaaaa}
-#q{width:240px;margin-right:12px}
-button.tag{border:none;cursor:pointer;font-family:"Times New Roman",Times,serif;font-size:14px}
-button.on{background-color:#f0852d}
-.msg{color:#2ecc71;border:1px solid #2ecc71;padding:8px 12px}
-.err{color:#e74c3c;border-color:#e74c3c}
-.sao{color:#ffd166}
-.empty{color:#aaaaaa}
-</style>
+    <meta charset="UTF-8">
+    <title>Web sách - Nhóm 7</title>
+    <style>
+        /* Quy định đề bài: Nội dung văn bản Times New Roman, cỡ chữ 14px */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #16241f;
+            margin: 0;
+            padding: 0;
+            line-height: 1.55;
+        }
+
+        /* ================= TẦNG 1: THANH HEADER CHÍNH AMAZON (#00453e) ================= */
+        .amz-main-bar {
+            background-color: #00453e;
+            height: 60px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Khung chừa sẵn cho file logo.jpg */
+        .amz-logo-box {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            padding: 2px 6px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .amz-logo-box:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-logo-box img {
+            max-height: 38px;
+            width: auto;
+            display: block;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* Thanh tìm kiếm căn giữa bằng margin: 0 auto */
+        .amz-search {
+            flex: 1;
+            max-width: 720px;
+            height: 40px;
+            margin: 0 auto;
+            display: flex;
+            background-color: #ffffff;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .amz-search select {
+            background-color: #e6e6e6;
+            color: #333333;
+            border: none;
+            border-right: 1px solid #cdcdcd;
+            padding: 0 12px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .amz-search input {
+            flex: 1;
+            border: none;
+            padding: 0 14px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            color: #111111;
+            outline: none;
+        }
+
+        .amz-search button {
+            background-color: #a90067;
+            color: #ffffff;
+            border: none;
+            width: 48px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .amz-search button:hover {
+            background-color: #8c0055;
+        }
+
+        /* Nhãn nhóm bên phải */
+        .amz-group-tag {
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ================= TẦNG 2: THANH ĐIỀU HƯỚNG XANH CỔ VỊT (#085749) ================= */
+        .amz-sub-nav {
+            background-color: #085749;
+            height: 39px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-sub-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .amz-sub-nav a:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-all-btn {
+            font-weight: bold;
+        }
+
+        /* ================= TẦNG 3: DẢI TRẮNG CHUYÊN MỤC BOOKS ================= */
+        .amz-books-strip {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            height: 36px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-books-title {
+            font-size: 18px;
+            color: #111111;
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .amz-books-strip a.strip-link {
+            font-size: 12px;
+            color: #333333;
+            text-decoration: none;
+        }
+
+        .amz-books-strip a.strip-link:hover {
+            color: #a90067;
+            text-decoration: underline;
+        }
+
+        /* ================= PHẦN DƯỚI: BANNER + DANH SÁCH 5 SÁCH TỐI GIẢN ================= */
+        .editorial-catalog {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 28px 36px 80px 36px;
+        }
+
+        .winter-banner {
+            width: 100%;
+            margin-bottom: 34px;
+            border: 1px solid #e5e0d5;
+            overflow: hidden;
+        }
+
+        .winter-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .catalog-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 32px;
+        }
+
+        .catalog-topbar h1 {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #111111;
+            margin: 0;
+        }
+
+        .catalog-filters {
+            display: flex;
+            gap: 24px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #333333;
+        }
+
+        .minimal-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            column-gap: 44px;
+            row-gap: 54px;
+        }
+
+        .minimal-book {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .minimal-cover {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            margin-bottom: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .minimal-book:hover .minimal-cover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+        }
+
+        .minimal-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .minimal-title {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+            font-weight: bold;
+            color: #111111;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .minimal-book:hover .minimal-title {
+            color: #085749;
+        }
+
+        .minimal-sub {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.4;
+        }
+    </style>
 </head>
 <body>
-<header>
-<div id="top"><a class="logo" href="index.html">WEB<span>ĐỌCSÁCH</span></a><input type="search" id="q" placeholder="Bạn muốn tìm sách gì..." aria-label="Tìm sách"><a class="btn" href="index.html#danh-muc">Danh mục</a><a class="btn" href="index.html#thanh-vien">Thành viên</a></div>
-<div id="menu"><ul><li><a href="index.html">Trang Chủ</a></li><li><a href="sach1.html">Sách 1</a></li><li><a href="sach2.html">Sách 2</a></li><li><a href="sach3.html">Sách 3</a></li><li><a href="sach4.html">Sách 4</a></li><li><a href="sach5.html">Sách 5</a></li></ul></div>
-</header>
-<div class="wrap">
-<div class="notice">Thông báo: Chào mừng thầy/cô và các bạn đến với <b>Dự án Web Đọc Sách - Tin học 12</b>. Nhấp vào từng cuốn sách bên dưới để xem nội dung chi tiết và để lại nhận xét!</div>
-<div class="bar" id="danh-muc"><span class="pill">★ Thư viện 5 tác phẩm chọn lọc</span> Thể loại: <button type="button" class="tag" data-g="Văn học">Văn học</button><button type="button" class="tag" data-g="Phiêu lưu">Phiêu lưu</button><button type="button" class="tag" data-g="Kỹ năng">Kỹ năng</button><button type="button" class="tag" data-g="Giả tưởng">Giả tưởng</button></div>
-<h2>★ Sách &amp; Truyện Nổi Bật (5 Trang Con)</h2>
-<div>
-<a class="card" href="sach1.html" data-title="Vua Thăng Cấp" data-genre="Giả tưởng"><div class="cover" style="background-color:#2b4c7e">Vua Thăng Cấp</div><p><span class="hot">Hot</span> Mới nhất</p><h3>Vua Thăng Cấp</h3><p>Chương 239</p></a>
-<a class="card" href="sach2.html" data-title="Dế Mèn Phiêu Lưu Ký" data-genre="Phiêu lưu Văn học"><div class="cover" style="background-color:#2e7d4f">Dế Mèn Phiêu Lưu Ký</div><p><span class="hot">Hot</span> Đề cử</p><h3>Dế Mèn Phiêu Lưu Ký</h3><p>10 chương</p></a>
-<a class="card" href="sach3.html" data-title="Nhà Giả Kim" data-genre="Văn học"><div class="cover" style="background-color:#a8641c">Nhà Giả Kim</div><p><span class="hot">Hot</span> Hay</p><h3>Nhà Giả Kim</h3><p>Trọn bộ</p></a>
-<a class="card" href="sach4.html" data-title="Tuổi Trẻ Đáng Giá Bao Nhiêu" data-genre="Kỹ năng"><div class="cover" style="background-color:#8a3b5c">Tuổi Trẻ Đáng Giá Bao Nhiêu</div><p><span class="hot">Hot</span> Kinh điển</p><h3>Tuổi Trẻ Đáng Giá Bao Nhiêu</h3><p>5 phần</p></a>
-<a class="card" href="sach5.html" data-title="Đắc Nhân Tâm" data-genre="Kỹ năng"><div class="cover" style="background-color:#4b5563">Đắc Nhân Tâm</div><p><span class="hot">Hot</span> Mới</p><h3>Đắc Nhân Tâm</h3><p>4 phần</p></a>
-</div>
-<p class="empty" id="none" hidden>Không tìm thấy sách phù hợp.</p>
-<h2 id="thanh-vien">★ Danh Sách Thành Viên &amp; Trang Phụ Trách</h2>
-<table>
-<tr><th>STT</th><th>Tên thành viên</th><th>Tác phẩm phụ trách</th><th>Liên kết trang con</th></tr>
-<tr><td>1</td><td>Hồ Thái Bảo</td><td>Vua Thăng Cấp</td><td><a href="sach1.html">Xem trang Sách 1 →</a></td></tr>
-<tr><td>2</td><td>Thành viên 2</td><td>Dế Mèn Phiêu Lưu Ký</td><td><a href="sach2.html">Xem trang Sách 2 →</a></td></tr>
-<tr><td>3</td><td>Thành viên 3</td><td>Nhà Giả Kim</td><td><a href="sach3.html">Xem trang Sách 3 →</a></td></tr>
-<tr><td>4</td><td>Thành viên 4</td><td>Tuổi Trẻ Đáng Giá Bao Nhiêu</td><td><a href="sach4.html">Xem trang Sách 4 →</a></td></tr>
-<tr><td>5</td><td>Thành viên 5</td><td>Đắc Nhân Tâm</td><td><a href="sach5.html">Xem trang Sách 5 →</a></td></tr>
-</table>
-</div>
-<footer>Dự án Web Đọc Sách – Tin học 12.</footer>
-<script>
-var q = document.getElementById("q");
-var cards = document.getElementsByClassName("card");
-var tags = document.getElementsByClassName("tag");
-var genre = "all";
 
-function bo(s) {
-  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
-}
+    <!-- TẦNG 1: Header xanh rêu Amazon + thanh tìm kiếm căn giữa -->
+    <div class="amz-main-bar">
+        <a href="index.html" class="amz-logo-box">
+            <img src="logo.jpg" alt="Logo Web sách">
+        </a>
 
-function loc() {
-  var k = bo(q.value.trim());
-  var dem = 0;
-  for (var i = 0; i < cards.length; i++) {
-    var c = cards[i];
-    var okGenre = (genre === "all") || (c.getAttribute("data-genre").indexOf(genre) > -1);
-    var okTen = bo(c.getAttribute("data-title")).indexOf(k) > -1;
-    if (okGenre && okTen) {
-      c.style.display = "inline-block";
-      dem = dem + 1;
-    } else {
-      c.style.display = "none";
-    }
-  }
-  document.getElementById("none").hidden = dem > 0;
-}
+        <div class="amz-search">
+            <select>
+                <option>Books</option>
+                <option>Tiểu thuyết</option>
+                <option>Kỹ năng</option>
+            </select>
+            <input type="text" placeholder="Tìm kiếm tên sách, tác giả...">
+            <button type="button">🔍</button>
+        </div>
 
-q.addEventListener("input", loc);
+        <div class="amz-group-tag">Nhóm 7</div>
+    </div>
 
-for (var j = 0; j < tags.length; j++) {
-  tags[j].addEventListener("click", function () {
-    var g = this.getAttribute("data-g");
-    if (genre === g) { genre = "all"; } else { genre = g; }
-    for (var m = 0; m < tags.length; m++) {
-      if (tags[m].getAttribute("data-g") === genre) { tags[m].className = "tag on"; }
-      else { tags[m].className = "tag"; }
-    }
-    loc();
-  });
-}
+    <!-- TẦNG 2: Thanh điều hướng xanh cổ vịt chứa link trang chủ & 5 trang con thành viên -->
+    <div class="amz-sub-nav">
+        <a href="index.html" class="amz-all-btn">≡ Tất cả</a>
+        <a href="nha-gia-kim.html">1. Nhà Giả Kim (TV 1)</a>
+        <a href="#">2. Đắc Nhân Tâm (TV 2)</a>
+        <a href="#">3. Tuổi Trẻ Đáng Giá... (TV 3)</a>
+        <a href="#">4. Hoàng Tử Bé (TV 4)</a>
+        <a href="#">5. Cây Cam Ngọt Của Tôi (TV 5)</a>
+    </div>
 
-</script>
+    <!-- TẦNG 3: Dải trắng books gọn nhẹ -->
+    <div class="amz-books-strip">
+        <a href="index.html" class="amz-books-title">books</a>
+        <a href="index.html" class="strip-link">Tủ Sách Nhóm</a>
+        <a href="nha-gia-kim.html#loi-dau" class="strip-link">Lời Đầu Sách</a>
+        <a href="#" class="strip-link">Thể Loại ▾</a>
+    </div>
+
+    <!-- PHẦN DƯỚI: BANNER + DANH SÁCH TÁC PHẨM -->
+    <div class="editorial-catalog">
+        <div class="winter-banner">
+            <img src="banner.jpg" alt="Banner tủ sách mùa đông">
+        </div>
+
+        <div class="catalog-topbar">
+            <h1>Danh Sách Tác Phẩm</h1>
+            <div class="catalog-filters">
+                <span>Lọc theo thành viên ▾</span>
+                <span>Mới cập nhật nhất ▾</span>
+            </div>
+        </div>
+
+        <div class="minimal-grid">
+            <!-- Sách 1 -->
+            <a href="nha-gia-kim.html" class="minimal-book">
+                <div class="minimal-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="Nhà Giả Kim">
+                </div>
+                <div class="minimal-title">Nhà Giả Kim</div>
+                <div class="minimal-sub">Paulo Coelho<br>Thành viên 1 • Đọc thử</div>
+            </a>
+
+            <!-- Sách 2 -->
+            <a href="#" class="minimal-book">
+                <div class="minimal-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg" alt="Đắc Nhân Tâm">
+                </div>
+                <div class="minimal-title">Đắc Nhân Tâm</div>
+                <div class="minimal-sub">Dale Carnegie<br>Thành viên 2</div>
+            </a>
+
+            <!-- Sách 3 -->
+            <a href="#" class="minimal-book">
+                <div class="minimal-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg" alt="Tuổi Trẻ Đáng Giá Bao Nhiêu">
+                </div>
+                <div class="minimal-title">Tuổi Trẻ Đáng Giá Bao Nhiêu</div>
+                <div class="minimal-sub">Rosie Nguyễn<br>Thành viên 3</div>
+            </a>
+
+            <!-- Sách 4 -->
+            <a href="#" class="minimal-book">
+                <div class="minimal-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg" alt="Hoàng Tử Bé">
+                </div>
+                <div class="minimal-title">Hoàng Tử Bé</div>
+                <div class="minimal-sub">Antoine de Saint-Exupéry<br>Thành viên 4</div>
+            </a>
+
+            <!-- Sách 5 -->
+            <a href="#" class="minimal-book">
+                <div class="minimal-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg" alt="Cây Cam Ngọt Của Tôi">
+                </div>
+                <div class="minimal-title">Cây Cam Ngọt Của Tôi</div>
+                <div class="minimal-sub">José Mauro de Vasconcelos<br>Thành viên 5</div>
+            </a>
+        </div>
+    </div>
+
 </body>
 </html>
