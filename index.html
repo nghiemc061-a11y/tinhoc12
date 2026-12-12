@@ -330,6 +330,62 @@
         @media (prefers-reduced-motion: reduce) {
             body::before, .minimal-grid::before { animation: none; }
         }
+                
+        .strip-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .strip-dd-btn {
+            font-size: 12px;
+            color: #333333;
+            cursor: pointer;
+        }
+
+        .strip-dropdown:hover .strip-dd-btn,
+        .strip-dropdown:focus-within .strip-dd-btn {
+            color: #955959;
+        }
+
+        .strip-dd-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 270px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .strip-dropdown:hover .strip-dd-menu,
+        .strip-dropdown:focus-within .strip-dd-menu {
+            display: block;
+        }
+
+        .strip-dd-menu a {
+            display: block;
+            padding: 9px 14px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #16304a;
+            text-decoration: none;
+        }
+
+        .strip-dd-menu a:hover {
+            background-color: #f6eeeb;
+            color: #955959;
+        }
+
+       
+        #ket-qua {
+            color: #16304a;
+            font-weight: bold;
+            margin: 0 0 14px 0;
+        }
     </style>
 </head>
 <body>
@@ -367,7 +423,16 @@
     <div class="amz-books-strip">
         <a href="index.html" class="amz-books-title">books</a>
         <a href="index.html" class="strip-link">Tủ Sách Nhóm</a>
-        <a href="nha-gia-kim.html#loi-dau" class="strip-link">Lời Đầu Sách</a>
+        <div class="strip-dropdown">
+    <span class="strip-dd-btn" tabindex="0">Lời Đầu Sách ▾</span>
+    <div class="strip-dd-menu">
+        <a href="nha-gia-kim.html#loi-dau">1. Nhà Giả Kim</a>
+        <a href="Kính_Vạn_Hoa.html#loi-dau">2. Kính Vạn Hoa Phần 1</a>
+        <a href="tuoi-tre-dang-gia.html#loi-dau">3. Tuổi Trẻ Đáng Giá Bao Nhiêu</a>
+        <a href="hoang-tu-be.html#loi-dau">4. Hoàng Tử Bé</a>
+        <a href="cay-cam-ngot-cua-toi.html#loi-dau">5. Cây Cam Ngọt Của Tôi</a>
+    </div>
+</div>
         <a href="#" class="strip-link">Thể Loại ▾</a>
     </div>
 
