@@ -433,7 +433,14 @@
         <a href="cay-cam-ngot-cua-toi.html#loi-dau">5. Cây Cam Ngọt Của Tôi</a>
     </div>
 </div>
-        <a href="#" class="strip-link">Thể Loại ▾</a>
+        <div class="strip-dropdown">
+    <span class="strip-dd-btn" tabindex="0">Thể Loại ▾</span>
+    <div class="strip-dd-menu">
+        <a href="#" data-loai="Books">Tất cả</a>
+        <a href="#" data-loai="Tiểu thuyết">Tiểu thuyết</a>
+        <a href="#" data-loai="Kỹ năng">Kỹ năng</a>
+    </div>
+</div>
     </div>
 
    
@@ -502,8 +509,10 @@
     var nut = document.querySelector(".amz-search button");
     var luoi = document.querySelector(".minimal-grid");
     var cacThe = document.querySelectorAll(".minimal-book");
+    var cacLoai = document.querySelectorAll(".strip-dd-menu a[data-loai]");
 
-    // Thể loại của từng sách (khóa là tên sách viết thường, không dấu)
+    if (!o || !chon || !nut) { return; }
+
     var theLoai = {
         "nha gia kim": "Tiểu thuyết",
         "kinh van hoa phan 1": "Tiểu thuyết",
@@ -512,7 +521,6 @@
         "cay cam ngot cua toi": "Tiểu thuyết"
     };
 
-    // Bỏ dấu tiếng Việt và đưa về chữ thường để tìm không phân biệt dấu
     function bo(s) {
         return s.toLowerCase()
             .normalize("NFD")
@@ -523,7 +531,7 @@
             .trim();
     }
 
-    // Trang con không có danh sách sách: chuyển về trang chủ kèm từ khóa
+ 
     if (!luoi) {
         function sangTrangChu() {
             window.location.href = "index.html?q=" + encodeURIComponent(o.value.trim());
@@ -532,10 +540,16 @@
         o.addEventListener("keydown", function (e) {
             if (e.key === "Enter") { sangTrangChu(); }
         });
+        for (var a = 0; a < cacLoai.length; a++) {
+            cacLoai[a].addEventListener("click", function (e) {
+                e.preventDefault();
+                window.location.href = "index.html?loai=" + encodeURIComponent(this.getAttribute("data-loai"));
+            });
+        }
         return;
     }
 
-    // Dòng thông báo kết quả, tạo ngay phía trên hàng sách
+  
     var ketQua = document.createElement("p");
     ketQua.id = "ket-qua";
     luoi.parentNode.insertBefore(ketQua, luoi);
@@ -570,6 +584,8 @@
             ketQua.textContent = "";
         } else if (dem === 0) {
             ketQua.textContent = "Không tìm thấy tác phẩm phù hợp. Hãy thử từ khóa khác.";
+        } else if (loai !== "Books" && tuKhoa === "") {
+            ketQua.textContent = "Thể loại " + loai + ": " + dem + " tác phẩm.";
         } else {
             ketQua.textContent = "Tìm thấy " + dem + " tác phẩm.";
         }
@@ -587,9 +603,23 @@
         if (e.key === "Enter") { timVaCuon(); }
     });
 
-  
-    var q = new URLSearchParams(window.location.search).get("q");
-    if (q) { o.value = q; loc(); }
+    // Nút "Thể Loại" ở dải books: chọn thể loại rồi lọc
+    for (var k = 0; k < cacLoai.length; k++) {
+        cacLoai[k].addEventListener("click", function (e) {
+            e.preventDefault();
+            chon.value = this.getAttribute("data-loai");
+            o.value = "";
+            timVaCuon();
+        });
+    }
+
+   
+    var thamSo = new URLSearchParams(window.location.search);
+    var q = thamSo.get("q");
+    var loaiUrl = thamSo.get("loai");
+    if (loaiUrl) { chon.value = loaiUrl; }
+    if (q) { o.value = q; }
+    if (q || loaiUrl) { loc(); }
 })();
 </script>
 </body>
