@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giết Con Chim Nhại - Web sách</title>
+    <style>
+    
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #16241f;
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+        }
+
+        .amz-main-bar {
+            background-color: #162a42;
+            height: 60px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .amz-logo-box {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            padding: 2px 6px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .amz-logo-box:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-logo-box img {
+            max-height: 38px;
+            width: auto;
+            display: block;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        
+        .amz-search {
+            flex: 1;
+            max-width: 720px;
+            height: 40px;
+            margin: 0 auto;
+            display: flex;
+            background-color: #f8f5f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .amz-search input {
+            background-color: #f8f5f0;
+            flex: 1;
+            border: none;
+            padding: 0 14px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .amz-search button {
+            background-color: #955959;
+            color: #ffffff;
+            border: none;
+            width: 48px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .amz-group-tag {
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .amz-sub-nav {
+            background-color: #193648;
+            height: 39px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-sub-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+        }
+
+        .amz-sub-nav a:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-books-strip {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            height: 36px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-books-title {
+            font-size: 18px;
+            color: #111111;
+            text-decoration: none;
+        }
+
+        
+        .container {
+            max-width: 1020px;
+            margin: 32px auto 56px auto;
+            padding: 0 36px;
+        }
+
+  
+        .product-section {
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 28px;
+            display: flex;
+            gap: 32px;
+            margin-bottom: 30px;
+        }
+
+        .product-cover img {
+            width: 180px;
+            border: 1px solid #cccccc;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-tag {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            color: #085749;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .product-info h1 {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 28px;
+            color: #00453e;
+            margin: 0 0 10px 0;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px 0;
+        }
+
+        .meta-table td {
+            padding: 6px 0;
+            border-bottom: 1px solid #e0e6e4;
+        }
+
+        .meta-label {
+            width: 140px;
+            font-weight: bold;
+            color: #4a5752;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-primary {
+            background-color: #085749;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 3px;
+        }
+
+        .btn-primary:hover {
+            background-color: #00453e;
+        }
+
+        .btn-accent {
+            background-color: #a90067;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 3px;
+        }
+
+        .btn-accent:hover {
+            background-color: #8c0055;
+        }
+
+  
+        .editorial-box {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            padding: 28px 34px;
+            margin-bottom: 30px;
+        }
+
+        .box-heading {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #00453e;
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .preface-content {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            color: #16241f;
+            text-align: justify;
+        }
+
+        .preface-content p {
+            margin: 0 0 12px 0;
+            text-indent: 26px;
+        }
+
+        .preface-content p:last-child {
+            margin-bottom: 0;
+        }
+
+       
+        .review-layout {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+        }
+
+        .form-card {
+            width: 340px;
+            flex-shrink: 0;
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 20px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #00453e;
+            margin-bottom: 5px;
+        }
+
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #16241f;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            padding: 8px 10px;
+            outline: none;
+        }
+
+        .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+            border-color: #085749;
+        }
+
+        .form-row textarea {
+            height: 85px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #085749;
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            padding: 10px 0;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #00453e;
+        }
+
+        .comments-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comment-card {
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 16px 20px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #00453e;
+            margin-bottom: 6px;
+        }
+
+        .comment-stars {
+            color: #a90067;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            margin: 0 0 10px 0;
+        }
+
+        .comment-text:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="amz-main-bar">
+        <a href="index.html" class="amz-logo-box">
+            <img src="logo.jpg" alt="Logo Web sách">
+        </a>
+
+        <div class="amz-search">
+            <input type="text" value="Giết con chim nhại - Harper Lee" placeholder="Tìm kiếm tên sách, tác giả...">
+            <button type="button">🔍</button>
+        </div>
+
+        <div class="amz-group-tag">Nhóm 7</div>
+    </div>
+
+    <div class="amz-sub-nav">
+        <a href="index.html" style="font-weight: bold;">← Trang chủ</a>
+        <a href="#loi-dau">Lời đầu của sách</a>
+        <a href="#danh-gia">Đánh giá cá nhân</a>
+    </div>
+
+    <div class="amz-books-strip">
+        <a href="index.html" class="amz-books-title">books</a>
+        <span style="font-size: 12px; color: #555555;">Tiểu thuyết hiện thực / Thành viên 1 phụ trách</span>
+    </div>
+
+    <div class="container">
+       
+        <div class="product-section">
+            <div class="product-cover">
+                <img src="https://salt.tikicdn.com/ts/tmp/7c/9e/b5/83a928d161a4ac7165c7d29203257847.jpg" alt="Giết con chim nhại">
+            </div>
+
+            <div class="product-info">
+                
+                <h1>Giết Con Chim Nhại (To Kill a Mockingbird)</h1>
+                <p style="margin: 0; color: #3a4a44;">Câu chuyện về cô bé Scout Finch cùng anh trai Jem và người cha luật sư Atticus Finch tại thị trấn Maycomb, nơi những định kiến gay gắt và sự bất công hiện hữu ngay giữa đời sống thường nhật, qua góc nhìn hồn nhiên mà tinh tế của một đứa trẻ.</p>
+
+                <table class="meta-table">
+                    <tr>
+                        <td class="meta-label">Tác giả:</td>
+                        <td>Harper Lee</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Thể loại:</td>
+                        <td>Tiểu thuyết hiện thực, Tâm lý – xã hội, Trưởng thành</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Năm xuất bản:</td>
+                        <td>1960 (đoạt giải Pulitzer năm 1961)</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Thành viên:</td>
+                        <td>Nguyễn Bảo Anh (Thành viên 1)</td>
+                    </tr>
+                </table>
+
+                <div class="btn-group">
+                    <a href="#loi-dau" class="btn-primary">Đọc lời đầu sách</a>
+                    <a href="#danh-gia" class="btn-accent">Viết nhận xét cá nhân</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="editorial-box" id="loi-dau">
+            <h2 class="box-heading">Lời Đầu Của Sách</h2>
+            <div class="preface-content">
+                <p>Người ta kể rằng chim nhại không làm hại ai cả: chúng chẳng phá hoại mùa màng của người nông dân, chẳng ăn cắp mật hoa trong vườn, mà chỉ dốc hết sức mình cất tiếng hót cho người khác nghe. Thế nên Atticus Finch từng dặn các con rằng giết một con chim nhại là một tội lỗi. Nghe lời cha, Scout và Jem lớn lên giữa những ngày nắng gắt ở thị trấn Maycomb, tập cách nhìn con người không chỉ qua lời đồn đại hay vẻ bề ngoài, mà bằng sự kiên nhẫn đặt mình vào đôi giày của người khác để bước đi thử vài bước.</p>
+            </div>
+        </div>
+
+       
+        <div class="editorial-box" id="danh-gia">
+            <h2 class="box-heading">Biểu Mẫu & Đánh Giá Cá Nhân / Nhận Xét</h2>
+
+            <div class="review-layout">
+                <div class="form-card">
+                    <form>
+                        <div class="form-row">
+                            <label for="tenDocGia">Tên người đọc</label>
+                            <input type="text" id="tenDocGia" placeholder="Nhập họ tên...">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="soSao">Mức đánh giá</label>
+                            <select id="soSao">
+                                <option>★★★★★ (5 sao - Xuất sắc)</option>
+                                <option>★★★★☆ (4 sao - Hay)</option>
+                                <option>★★★☆☆ (3 sao - Bình thường)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="nhanXet">Nhận xét cá nhân</label>
+                            <textarea id="nhanXet" placeholder="Ghi lại cảm nhận của bạn sau khi đọc..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Gửi nhận xét</button>
+                    </form>
+                </div>
+
+                <div class="comments-list">
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span>Nguyễn Bảo Anh</span>
+                            <span class="comment-stars">★★★★★</span>
+                        </div>
+                        <p class="comment-text">Giết con chim nhại của nhà văn Harper Lee là một tác phẩm giàu tính nhân văn về lòng trắc ẩn, công lý và hành trình trưởng thành của tuổi thơ. Cuốn sách kể về cô bé Scout Finch cùng anh trai Jem và người cha luật sư Atticus Finch tại thị trấn Maycomb, nơi những định kiến gay gắt và sự bất công hiện hữu ngay giữa đời sống thường nhật. Qua góc nhìn hồn nhiên nhưng tinh tế của Scout, tác giả gửi gắm thông điệp rằng lòng dũng cảm không chỉ nằm ở sức mạnh cơ bắp hay sự hiếu thắng, mà ở việc dám đứng về phía lẽ phải ngay cả khi biết trước phần thắng không dễ dàng.</p>
+                    </div>
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span>Nguyễn Bảo Anh</span>
+                            <span class="comment-stars">★★★★★</span>
+                        </div>
+                        <p class="comment-text">Theo mình, điểm hay của tác phẩm là cách người kể chuyện trẻ con soi chiếu những vấn đề xã hội nặng nề qua những tình huống gần gũi, chân thực và đầy xúc động. Tác phẩm không chỉ giúp người đọc hiểu hơn về giá trị của sự thấu cảm và tôn trọng phẩm giá con người, mà còn để lại nhiều suy ngẫm về cách chúng ta đối xử với những người yếu thế hoặc khác biệt quanh mình. Đây thực sự là một cuốn sách sâu sắc và rất đáng đọc, không chỉ với người trẻ mà với bất kỳ ai muốn giữ cho mình một trái tim biết lắng nghe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="nhan-xet.js"></script>
+</body>
+</html>
