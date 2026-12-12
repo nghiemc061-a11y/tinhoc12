@@ -368,6 +368,97 @@
             </a>
         </div>
     </div>
+background-color: #0f4d2e;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,0.9) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255,214,102,0.8) 1px, transparent 2px),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 14px, transparent 14px 28px);
+    background-size: 60px 60px, 90px 90px, auto;
+    background-position: 0 0, 30px 40px, 0 0;
+}
 
+.editorial-catalog {
+    background-color: #ffffff;
+    border-left: 6px double #c62828;
+    border-right: 6px double #c62828;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+
+.catalog-topbar h1::before { content: "🎄 "; }
+.catalog-topbar h1::after  { content: " 🎄"; }
+
+
+.minimal-grid {
+    position: relative;
+    padding-top: 32px;
+}
+.minimal-grid::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14px;
+    background-image:
+        radial-gradient(circle at 18px 7px,  #e53935 5px, transparent 6px),
+        radial-gradient(circle at 54px 7px,  #fdd835 5px, transparent 6px),
+        radial-gradient(circle at 90px 7px,  #43a047 5px, transparent 6px),
+        radial-gradient(circle at 126px 7px, #1e88e5 5px, transparent 6px),
+        linear-gradient(#777777, #777777);
+    background-size: 144px 14px, 144px 14px, 144px 14px, 144px 14px, 100% 1px;
+    background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+    animation: nhapnhay 1.6s ease-in-out infinite;
+}
+@keyframes nhapnhay {
+    50% { opacity: 0.45; }
+}
+
+
+.minimal-book {
+    position: relative;
+    background-color: #ffffff;
+    border: 2px solid #c62828;
+    border-radius: 10px;
+    padding: 10px 10px 12px 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+.minimal-book:nth-child(even) { border-color: #2e7d32; }
+
+.minimal-book::before {
+    position: absolute;
+    top: -16px;
+    right: -8px;
+    font-size: 26px;
+    z-index: 2;
+}
+.minimal-book:nth-child(1)::before { content: "🎅"; }
+.minimal-book:nth-child(2)::before { content: "🎄"; }
+.minimal-book:nth-child(3)::before { content: "⭐"; }
+.minimal-book:nth-child(4)::before { content: "🎁"; }
+.minimal-book:nth-child(5)::before { content: "❄️"; }
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.8;
+    background-image:
+        radial-gradient(circle, #ffffff 2px,   transparent 3px),
+        radial-gradient(circle, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle, #ffffff 1px,   transparent 2px);
+    background-size: 170px 170px, 230px 230px, 110px 110px;
+    background-position: 0 0, 40px 60px, 90px 20px;
+    animation: tuyetroi 14s linear infinite;
+}
+@keyframes tuyetroi {
+    to { background-position: 0 170px, 40px 290px, 90px 130px; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, .minimal-grid::before { animation: none; }
 </body>
 </html>
