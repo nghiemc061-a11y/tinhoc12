@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thần Bí Phục Tô - Web sách</title>
+    <style>
+    
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #16241f;
+            margin: 0;
+            padding: 0;
+            line-height: 1.65;
+        }
+
+        .amz-main-bar {
+            background-color: #162a42;
+            height: 60px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-sizing: border-box;
+        }
+
+        .amz-logo-box {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            padding: 2px 6px;
+            border: 1px solid transparent;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .amz-logo-box:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-logo-box img {
+            max-height: 38px;
+            width: auto;
+            display: block;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        
+        .amz-search {
+            flex: 1;
+            max-width: 720px;
+            height: 40px;
+            margin: 0 auto;
+            display: flex;
+            background-color: #f8f5f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .amz-search input {
+            background-color: #f8f5f0;
+            flex: 1;
+            border: none;
+            padding: 0 14px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .amz-search button {
+            background-color: #955959;
+            color: #ffffff;
+            border: none;
+            width: 48px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .amz-group-tag {
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .amz-sub-nav {
+            background-color: #193648;
+            height: 39px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-sub-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 6px 8px;
+            border: 1px solid transparent;
+        }
+
+        .amz-sub-nav a:hover {
+            border-color: #ffffff;
+            border-radius: 2px;
+        }
+
+        .amz-books-strip {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            height: 36px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        .amz-books-title {
+            font-size: 18px;
+            color: #111111;
+            text-decoration: none;
+        }
+
+        
+        .container {
+            max-width: 1020px;
+            margin: 32px auto 56px auto;
+            padding: 0 36px;
+        }
+
+  
+        .product-section {
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 28px;
+            display: flex;
+            gap: 32px;
+            margin-bottom: 30px;
+        }
+
+        .product-cover img {
+            width: 180px;
+            border: 1px solid #cccccc;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-tag {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            color: #085749;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .product-info h1 {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 28px;
+            color: #00453e;
+            margin: 0 0 10px 0;
+        }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px 0;
+        }
+
+        .meta-table td {
+            padding: 6px 0;
+            border-bottom: 1px solid #e0e6e4;
+        }
+
+        .meta-label {
+            width: 140px;
+            font-weight: bold;
+            color: #4a5752;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn-primary {
+            background-color: #085749;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 3px;
+        }
+
+        .btn-primary:hover {
+            background-color: #00453e;
+        }
+
+        .btn-accent {
+            background-color: #a90067;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 3px;
+        }
+
+        .btn-accent:hover {
+            background-color: #8c0055;
+        }
+
+  
+        .editorial-box {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            padding: 28px 34px;
+            margin-bottom: 30px;
+        }
+
+        .box-heading {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: #00453e;
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .preface-content {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            color: #16241f;
+            text-align: justify;
+        }
+
+        .preface-content p {
+            margin: 0 0 12px 0;
+            text-indent: 26px;
+        }
+
+        .preface-content p:last-child {
+            margin-bottom: 0;
+        }
+
+       
+        .review-layout {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+        }
+
+        .form-card {
+            width: 340px;
+            flex-shrink: 0;
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 20px;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #00453e;
+            margin-bottom: 5px;
+        }
+
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: #16241f;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            padding: 8px 10px;
+            outline: none;
+        }
+
+        .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+            border-color: #085749;
+        }
+
+        .form-row textarea {
+            height: 85px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #085749;
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            padding: 10px 0;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background-color: #00453e;
+        }
+
+        .comments-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .comment-card {
+            background-color: #f7f9f8;
+            border: 1px solid #d8e2de;
+            padding: 16px 20px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #00453e;
+            margin-bottom: 6px;
+        }
+
+        .comment-stars {
+            color: #a90067;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            margin: 0 0 10px 0;
+        }
+
+        .comment-text:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="amz-main-bar">
+        <a href="index.html" class="amz-logo-box">
+            <img src="logo.jpg" alt="Logo Web sách">
+        </a>
+
+        <div class="amz-search">
+            <input type="text" value="Thần Bí Phục Tô - Phật Tiền Hiến Hoa" placeholder="Tìm kiếm tên sách, tác giả...">
+            <button type="button">🔍</button>
+        </div>
+
+        <div class="amz-group-tag">Nhóm 7</div>
+    </div>
+
+    <div class="amz-sub-nav">
+        <a href="index.html" style="font-weight: bold;">← Trang chủ</a>
+        <a href="#loi-dau">Lời đầu của sách</a>
+        <a href="#danh-gia">Đánh giá cá nhân</a>
+    </div>
+
+    <div class="amz-books-strip">
+        <a href="index.html" class="amz-books-title">books</a>
+        <span style="font-size: 12px; color: #555555;">Tiểu thuyết linh dị / Thành viên 1 phụ trách</span>
+    </div>
+
+    <div class="container">
+       
+        <div class="product-section">
+            <div class="product-cover">
+                <img src="https://cdn3.cmread.com/content/cover/13/d4/content/bf/97/454748114157/20250326/454748114157_600800175247101.png?cdnp=nJ3FXQUeTHo7zUU8XKdd5XS+rv/XpM/xH9GE64VU7oo=" alt="Thần Bí Phục Tô">
+            </div>
+
+            <div class="product-info">
+                
+                <h1>Thần Bí Phục Tô</h1>
+                <p style="margin: 0; color: #3a4a44;">Địa ngục trống rỗng, ác quỷ trỗi dậy khiến trần gian biến thành ngục tối. Dương Gian, một nam sinh cấp ba bình thường, bất ngờ bị kéo vào biến cố tâm linh kinh hoàng và buộc phải dựa vào chính sức mạnh của quỷ để đối phó với quỷ, tìm ra quy luật tử thần để sống sót.</p>
+
+                <table class="meta-table">
+                    <tr>
+                        <td class="meta-label">Tác giả:</td>
+                        <td>Phật Tiền Hiến Hoa</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Thể loại:</td>
+                        <td>Tiểu thuyết, Linh dị</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Năm xuất bản:</td>
+                        <td>2018</td>
+                    </tr>
+                    <tr>
+                        <td class="meta-label">Thành viên:</td>
+                        <td>Đặng Hoàng (Thành viên 1)</td>
+                    </tr>
+                </table>
+
+                <div class="btn-group">
+                    <a href="#loi-dau" class="btn-primary">Đọc lời đầu sách</a>
+                    <a href="#danh-gia" class="btn-accent">Viết nhận xét cá nhân</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="editorial-box" id="loi-dau">
+            <h2 class="box-heading">Lời Đầu Của Sách</h2>
+            <div class="preface-content">
+                <p>Địa ngục trống rỗng, ác quỷ trỗi dậy khiến trần gian biến thành ngục tối. Giữa thế giới đầy rẫy quỷ dị này, con người chẳng còn thần linh để cầu cứu mà chỉ đối mặt với bóng tối.</p>
+                <p>“Ta tên là Dương Gian, khi ngươi nhìn thấy câu nói này, ta đã chết rồi...”</p>
+                <p>Một tấm da dê bí ẩn cùng con mắt nhìn xuyên màn đêm mở ra câu chuyện sinh tồn của kẻ sống sót. Vốn là nam sinh cấp ba bình thường, Dương Gian bất ngờ bị kéo vào biến cố tâm linh kinh hoàng. Cậu dần nhận ra mọi hiện tượng kỳ bí vượt ngoài khoa học đều bắt nguồn từ lệ quỷ vô hình, hành động theo quy luật giết người riêng và không thể bị tiêu diệt bằng cách thông thường. Muốn sống sót, cậu buộc phải dựa vào chính sức mạnh của quỷ để đối phó với quỷ và tìm ra quy luật tử thần.</p>
+            </div>
+        </div>
+
+       
+        <div class="editorial-box" id="danh-gia">
+            <h2 class="box-heading">Biểu Mẫu & Đánh Giá Cá Nhân / Nhận Xét</h2>
+
+            <div class="review-layout">
+                <div class="form-card">
+                    <form>
+                        <div class="form-row">
+                            <label for="tenDocGia">Tên người đọc</label>
+                            <input type="text" id="tenDocGia" placeholder="Nhập họ tên...">
+                        </div>
+
+                        <div class="form-row">
+                            <label for="soSao">Mức đánh giá</label>
+                            <select id="soSao">
+                                <option>★★★★★ (5 sao - Xuất sắc)</option>
+                                <option>★★★★☆ (4 sao - Hay)</option>
+                                <option>★★★☆☆ (3 sao - Bình thường)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <label for="nhanXet">Nhận xét cá nhân</label>
+                            <textarea id="nhanXet" placeholder="Ghi lại cảm nhận của bạn sau khi đọc..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Gửi nhận xét</button>
+                    </form>
+                </div>
+
+                <div class="comments-list">
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span>Đặng Hoàng</span>
+                            <span class="comment-stars">★★★★★</span>
+                        </div>
+                        <p class="comment-text">Với một độc giả mê thể loại linh dị, Thần Bí Phục Tô của Phật Tiền Hiến Hoa thực sự là siêu phẩm dù bị kiểm duyệt và sửa nguyên tác nhiều lần. Ấn tượng nhất là hệ thống quy luật chặt chẽ, sáng tạo: "Quỷ không thể bị giết chết, có thể đối phó quỷ, chỉ có quỷ." Khác với truyện thông thường, quỷ ở đây chỉ có thể áp chế chứ không thể tiêu diệt, tạo nên bối cảnh cực kỳ ngột ngạt và tuyệt vọng.</p>
+                        <p class="comment-text">Bên cạnh thiết lập thế giới, cốt truyện và nhịp độ của tác phẩm cũng được liên kết vô cùng trôi chảy qua từng sự kiện linh dị. Các vụ án, lệ quỷ tưởng chừng rời rạc nhưng lại được xâu chuỗi mượt mà, không hề có sự gượng gạo khi chuyển tiếp, khiến mạch truyện luôn giữ được sức hút liên tục từ đầu đến cuối.</p>
+                        <p class="comment-text">Điểm ăn tiền nhất của truyện chính là khả năng xây dựng bầu không khí và cảm giác nhập vai. Mỗi lần nhân vật chính chạm trán lệ quỷ, ngòi bút của Phật Tiền Hiến Hoa đều khiến người đọc rùng mình, cảm nhận rõ sự bí bách, nghẹt thở và bất lực khi phải đối mặt với nỗi sợ hãi và cảm giác hồi hộp thót tim khi nhân vật phải dùng chính mạng sống của mình đặt cược tìm đường sống, làm độc giả tưởng chừng chính mình đang phải trải nghiệm khoảnh khắc đó.</p>
+                    </div>
+
+                    <div class="comment-card">
+                        <div class="comment-header">
+                            <span>Đặng Hoàng</span>
+                            <span class="comment-stars">★★★★★</span>
+                        </div>
+                        <p class="comment-text">Tuy nhiên, điểm trừ đáng tiếc là tuyến nhân vật phản diện chưa được khai thác sâu (trừ một vài phản diện chính), có lẽ do tác động của việc chỉnh sửa nguyên tác. Rất nhiều nhân vật tiềm năng bị cho "bay màu" một cách lãng xẹt, kéo theo nhiều tuyến cốt truyện đang dang dở cùng hàng loạt bí ẩn bị cắt bỏ đầy hụt hẫng.</p>
+                        <p class="comment-text">Tóm lại, Thần Bí Phục Tô không chỉ là truyện linh dị thuần túy mà còn gửi gắm triết lý sâu sắc về sự hy sinh để bảo vệ điều tốt đẹp, cùng tinh thần dám nghĩ dám làm, sống hết mình. Đây thực sự là tác phẩm rất đáng đọc, đặc biệt với những ai yêu thích sự hồi hộp, kịch tính và hành trình giải mã chân tướng bí ẩn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="nhan-xet.js"></script>
+</body>
+</html>
