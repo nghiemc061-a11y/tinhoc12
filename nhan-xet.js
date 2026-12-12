@@ -1,10 +1,4 @@
-/* ==========================================================
-   nhan-xet.js : làm cho phần "Biểu mẫu & Đánh giá / Nhận xét" ở trang con hoạt động
-   - Thêm một thẻ script có src="nhan-xet.js" ngay trước thẻ đóng body của trang con
-   - Nhận xét mới hiện ngay trên đầu danh sách, có chấm sao 1 đến 5 và điểm trung bình
-   - Nhận xét được nhớ trong trình duyệt của người viết (tải lại trang vẫn còn),
-     người khác truy cập sẽ KHÔNG thấy vì trang chưa có máy chủ lưu dữ liệu
-   ========================================================== */
+
 (function () {
     "use strict";
 
@@ -45,7 +39,7 @@
         catch (e) { boNho = ds; }
     }
 
-    // Đủ 5 mức sao (bản cũ chỉ có 3, 4, 5 sao)
+   
     oSao.textContent = "";
     for (var n = 5; n >= 1; n--) {
         var op = tao("option", "", chuoiSao(n) + " (" + n + " sao - " + NHAN[n - 1] + ")");
@@ -55,7 +49,7 @@
     oTen.maxLength = 40;
     oND.maxLength = 600;
 
-    // Dòng điểm trung bình đặt ở đầu danh sách
+   
     var dongTB = tao("div", "nx-tb");
     dongTB.style.cssText = "font-family:Arial,sans-serif;font-size:13px;font-weight:bold;color:#16304a";
     danhSach.insertBefore(dongTB, danhSach.firstChild);
@@ -92,11 +86,11 @@
         danhSach.insertBefore(taoThe(muc), dongTB.nextSibling);
     }
 
-    // Khôi phục nhận xét đã viết trước đó (cũ nhất trước, để cái mới nhất nằm trên cùng)
+    
     docKho().forEach(chenDau);
     capNhatTB();
 
-    // Dòng thông báo dưới nút gửi
+ 
     var thongBao = tao("p");
     thongBao.setAttribute("role", "alert");
     thongBao.style.cssText = "margin:10px 0 0;font:bold 13px Arial,sans-serif;display:none";
