@@ -330,11 +330,6 @@
     font-size: 26px;
     z-index: 2;
 }
-.minimal-book:nth-child(1)::before { content: "🎅"; }
-.minimal-book:nth-child(2)::before { content: "🎄"; }
-.minimal-book:nth-child(3)::before { content: "⭐"; }
-.minimal-book:nth-child(4)::before { content: "🎁"; }
-.minimal-book:nth-child(5)::before { content: "❄️"; }
 
 
 body::before {
@@ -359,6 +354,14 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
     body::before, .minimal-grid::before { animation: none; }
+    {
+    background-color: #f6eeeb;
+    background-image: url("nen-giang-sinh.svg");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
     </style>
 </head>
 <body>
