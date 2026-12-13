@@ -513,16 +513,8 @@
 
     if (!o || !chon || !nut) { return; }
 
-    var theLoai = {
-        "nha gia kim": "Tiểu thuyết",
-        "kinh van hoa phan 1": "Tiểu thuyết",
-        "than bi phuc to": "Tiểu thuyết",
-        "de men phieu luu ki": "Truyện đồng thoại",
-        "giet con chim nhai": "Tiểu thuyết"
-    };
-
     function bo(s) {
-        return s.toLowerCase()
+        return String(s).toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/đ/g, "d")
@@ -531,7 +523,27 @@
             .trim();
     }
 
- 
+    // Khóa là tên file trang sách (đã chuẩn hóa), không phụ thuộc tên hiển thị
+    var theLoai = {
+        "nha gia kim.html": "Tiểu thuyết",
+        "kinh van hoa.html": "Tiểu thuyết",
+        "than bi phuc to.html": "Tiểu thuyết",
+        "de men phieu luu ki.html": "Truyện đồng thoại",
+        "giet con chim nhai.html": "Tiểu thuyết"
+    };
+
+    // Chọn đúng mục trong ô select dù khác kiểu mã hóa chữ
+    function datLoai(giaTri) {
+        var can = bo(giaTri);
+        for (var i = 0; i < chon.options.length; i++) {
+            if (bo(chon.options[i].value) === can) {
+                chon.selectedIndex = i;
+                return;
+            }
+        }
+        chon.selectedIndex = 0;
+    }
+
     if (!luoi) {
         function sangTrangChu() {
             window.location.href = "index.html?q=" + encodeURIComponent(o.value.trim());
@@ -549,7 +561,6 @@
         return;
     }
 
-  
     var ketQua = document.createElement("p");
     ketQua.id = "ket-qua";
     luoi.parentNode.insertBefore(ketQua, luoi);
@@ -557,7 +568,8 @@
     function loc() {
         var tuKhoa = bo(o.value);
         var cacTu = tuKhoa === "" ? [] : tuKhoa.split(" ");
-        var loai = chon.value;
+        var loai = bo(chon.value);
+        var tatCa = (loai === "books");
         var dem = 0;
 
         for (var i = 0; i < cacThe.length; i++) {
@@ -569,8 +581,10 @@
             for (var j = 0; j < cacTu.length; j++) {
                 if (chuoi.indexOf(cacTu[j]) === -1) { khopTu = false; }
             }
-            var loaiSach = theLoai[bo(ten)] || "Tiểu thuyết";
-            var khopLoai = (loai === "Books") || (loai === loaiSach);
+
+            var trang = bo(the.getAttribute("href") || "");
+            var loaiSach = bo(theLoai[trang] || "Tiểu thuyết");
+            var khopLoai = tatCa || (loai === loaiSach);
 
             if (khopTu && khopLoai) {
                 the.style.display = "";
@@ -580,12 +594,12 @@
             }
         }
 
-        if (tuKhoa === "" && loai === "Books") {
+        if (tuKhoa === "" && tatCa) {
             ketQua.textContent = "";
         } else if (dem === 0) {
             ketQua.textContent = "Không tìm thấy tác phẩm phù hợp. Hãy thử từ khóa khác.";
-        } else if (loai !== "Books" && tuKhoa === "") {
-            ketQua.textContent = "Thể loại " + loai + ": " + dem + " tác phẩm.";
+        } else if (!tatCa && tuKhoa === "") {
+            ketQua.textContent = "Thể loại " + chon.value + ": " + dem + " tác phẩm.";
         } else {
             ketQua.textContent = "Tìm thấy " + dem + " tác phẩm.";
         }
@@ -606,17 +620,16 @@
     for (var k = 0; k < cacLoai.length; k++) {
         cacLoai[k].addEventListener("click", function (e) {
             e.preventDefault();
-            chon.value = this.getAttribute("data-loai");
+            datLoai(this.getAttribute("data-loai"));
             o.value = "";
             timVaCuon();
         });
     }
 
-   
     var thamSo = new URLSearchParams(window.location.search);
     var q = thamSo.get("q");
     var loaiUrl = thamSo.get("loai");
-    if (loaiUrl) { chon.value = loaiUrl; }
+    if (loaiUrl) { datLoai(loaiUrl); }
     if (q) { o.value = q; }
     if (q || loaiUrl) { loc(); }
 })();
